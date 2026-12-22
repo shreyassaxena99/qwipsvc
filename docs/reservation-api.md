@@ -209,8 +209,10 @@ backend determines template names and parameters and records delivery outcomes. 
 rejects a message, the paid booking remains valid and the backend retry policy applies.
 
 `RESERVATION_BLOCKED_DATES` is a comma-separated set of `YYYY-MM-DD` London dates.
-`RESERVATION_DIRECTIONS`, `RESERVATION_MAPS_URL`, and `RESERVATION_SUPPORT_URL` customize
-the confirmation email. Set them to the actual Westfield pod details before cutover.
+Reservation confirmation emails include the detailed Westfield London route for that
+pod. Other pods use the address saved in the `pods` table and a Google Maps search link;
+if no address is saved, the email asks the customer to reply for directions. The
+WhatsApp support link is shared by all pods.
 
 The access-code pool is `svc/random_static_codes.txt`. Codes are selected only after a
 verified payment and assigned once in the same database transaction that marks a booking paid.

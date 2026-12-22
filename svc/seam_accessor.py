@@ -1,9 +1,10 @@
-import random
-import os
-from seam import Seam
 import logging
+import os
+import random
 import time
 from datetime import datetime, timedelta
+
+from seam import Seam
 
 logger = logging.getLogger(__name__)
 
@@ -20,9 +21,9 @@ def _get_access_code() -> str:
 
 def _is_code_still_active(seam_client: Seam, access_code_id: str) -> bool:
     try:
-        access_code = seam_client.access_codes.get(access_code_id=access_code_id)
+        seam_client.access_codes.get(access_code_id=access_code_id)
         return True
-    except:
+    except Exception:
         return False
 
 

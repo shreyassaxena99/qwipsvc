@@ -92,7 +92,6 @@ Copy [`.env.example`](.env.example) to `.env` for local development and replace 
 | `RESERVATION_LOVABLE_TOKEN` | Lovable server-to-server WhatsApp claim/ack endpoints. |
 | `RESERVATION_ADMIN_TOKEN` | Server-side reservation administration. |
 | `RESERVATION_BLOCKED_DATES` | Optional comma-separated London dates in `YYYY-MM-DD` format. |
-| `RESERVATION_DIRECTIONS`, `RESERVATION_MAPS_URL`, `RESERVATION_SUPPORT_URL` | Reservation email content. |
 | `LOG_LEVEL` | Logging level; defaults to `INFO`. |
 
 Walk-up tables include `pods`, `pod_sessions`, `session_provisionings`, and `invalid_payment_attempts`. Scheduled bookings use `pod_reservations` plus `reservation_delivery_jobs` created by the [migration](migrations/20261109_reservation_api.sql). Apply that migration before routing live reservation traffic to this API. It revokes direct browser roles from those tables and removes the previous database reminder trigger; switch the website and reminder dispatcher in the same cutover.
